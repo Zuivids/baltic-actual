@@ -185,6 +185,7 @@ a { color: inherit; text-decoration: none; }
 .nav-social:hover { border-color: var(--khaki); color: var(--khaki); transform: translateY(-2px); }
 
 .nav-right { display: flex; align-items: center; gap: 22px; }
+.nav-social-group { display: flex; align-items: center; gap: 10px; }
 
 .nav-toggle {
   display: none;
@@ -447,6 +448,51 @@ section { position: relative; padding: 110px 0; }
 .cta-banner h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 14px; }
 .cta-banner p { color: var(--muted); max-width: 520px; margin: 0 auto 34px; }
 
+/* ===== Shop / patches ===== */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+.patch-card {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  padding: 22px;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.patch-card:hover { transform: translateY(-4px); border-color: var(--khaki); }
+.patch-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 16px;
+  background: var(--bg-black);
+  border-radius: 4px;
+}
+.patch-card h3 { font-size: 0.95rem; margin-bottom: 6px; }
+.patch-price { font-family: var(--font-head); color: var(--khaki); font-size: 1.15rem; margin-bottom: 4px; }
+.patch-order-label {
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.patch-contact { display: flex; justify-content: center; gap: 10px; }
+.icon-btn {
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--off-white);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn:hover { border-color: var(--khaki); color: var(--khaki); transform: translateY(-2px); }
+
 /* ===== Coming soon pages ===== */
 .coming-soon {
   min-height: 100vh;
@@ -537,7 +583,7 @@ footer {
   }
   .nav-links.open { right: 0; }
   .nav-toggle { display: flex; }
-  .nav-social { display: none; }
+  .nav-social-group { display: none; }
 }
 
 @media (max-width: 640px) {

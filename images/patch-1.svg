@@ -1,0 +1,9 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="150" cy="150" r="140" fill="#1c2013" stroke="#c2b280" stroke-width="6"/>
+  <circle cx="150" cy="150" r="122" fill="none" stroke="#8f8564" stroke-width="3" stroke-dasharray="6 6"/>
+  <g fill="#c2b280">
+    <path d="M150 70a55 55 0 1 0 0.1 0 44 44 0 1 1 -0.1 0z"/>
+    <path d="M205 95 L211 111 L228 113 L215 124 L219 141 L205 132 L191 141 L195 124 L182 113 L199 111 Z"/>
+  </g>
+  <text x="150" y="246" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="2" fill="#eae7dc">NIGHT OPS</text>
+</svg>

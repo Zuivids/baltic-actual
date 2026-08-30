@@ -1,0 +1,14 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="150" cy="150" r="140" fill="#0a0c07" stroke="#c2b280" stroke-width="6"/>
+  <circle cx="150" cy="150" r="122" fill="none" stroke="#8f8564" stroke-width="3" stroke-dasharray="6 6"/>
+  <g stroke="#c2b280" stroke-width="5" fill="none">
+    <circle cx="150" cy="118" r="46"/>
+    <circle cx="150" cy="118" r="24"/>
+    <line x1="150" y1="52" x2="150" y2="74"/>
+    <line x1="150" y1="162" x2="150" y2="184"/>
+    <line x1="84" y1="118" x2="106" y2="118"/>
+    <line x1="194" y1="118" x2="216" y2="118"/>
+  </g>
+  <circle cx="150" cy="118" r="6" fill="#c2b280"/>
+  <text x="150" y="246" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="2" fill="#eae7dc">CROSSHAIR</text>
+</svg>

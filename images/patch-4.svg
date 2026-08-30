@@ -1,0 +1,12 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="150" cy="150" r="140" fill="#8f8564" stroke="#12160d" stroke-width="6"/>
+  <circle cx="150" cy="150" r="122" fill="none" stroke="#12160d" stroke-width="3" stroke-dasharray="6 6"/>
+  <g fill="#12160d">
+    <path d="M150 60 L162 112 L150 124 L138 112 Z"/>
+    <path d="M150 176 L162 124 L150 112 L138 124 Z"/>
+    <path d="M60 118 L112 130 L124 118 L112 106 Z"/>
+    <path d="M240 118 L188 130 L176 118 L188 106 Z"/>
+    <circle cx="150" cy="118" r="10"/>
+  </g>
+  <text x="150" y="246" text-anchor="middle" font-family="Oswald, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="2" fill="#12160d">COMPASS</text>
+</svg>
