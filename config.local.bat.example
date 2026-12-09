@@ -1,0 +1,8 @@
+@echo off
+rem Copy this file to config.local.bat (it is git-ignored) and edit the values.
+rem start.bat loads it automatically.
+
+rem Admin account. Only used the FIRST time the backend starts with an empty database.
+rem Changing it later does not change the stored password. Password needs 12+ characters.
+set "ADMIN_USERNAME=admin"
+set "ADMIN_PASSWORD=change-me-to-a-long-password"

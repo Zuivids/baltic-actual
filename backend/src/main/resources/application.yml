@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: baltic-actual-shop
+  datasource:
+    url: ${DB_URL:jdbc:mariadb://localhost:3306/baltic_shop}
+    username: ${DB_USER:baltic}
+    password: ${DB_PASSWORD:baltic_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none        # schema is owned by Flyway
+  flyway:
+    enabled: true
+    # Schema and real data: versioned scripts, applied once in order, in every environment.
+    # The dev profile adds db/dev-seed (sample data) on top; see application-dev.yml.
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    clean-disabled: true   # never allow flyway clean (it drops everything)
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}   # set COOKIE_SECURE=true behind HTTPS
+  error:
+    include-stacktrace: never
+    include-message: never
+
+app:
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  # Single admin account, created on first start if none exists.
+  # Provide via environment; nothing is hard-coded.
+  admin:
+    username: ${ADMIN_USERNAME:}
+    password: ${ADMIN_PASSWORD:}
+  cors-allowed-origins: ${CORS_ORIGINS:http://localhost:3000}

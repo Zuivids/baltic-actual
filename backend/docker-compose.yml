@@ -1,0 +1,19 @@
+# Local development database only. Do not reuse these credentials in production.
+# Explicit project name so the volume does not collide with other projects in a folder named "backend".
+name: baltic-actual-shop
+services:
+  mariadb:
+    image: mariadb:11.4   # LTS; the floating "11" tag moved to 11.8, which this Flyway version has not been tested with
+    container_name: baltic-mariadb
+    environment:
+      MARIADB_DATABASE: baltic_shop
+      MARIADB_USER: baltic
+      MARIADB_PASSWORD: baltic_dev
+      MARIADB_ROOT_PASSWORD: root_dev
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:

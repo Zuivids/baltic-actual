@@ -1,0 +1,112 @@
+<!-- ===== Hero ===== -->
+<header class="hero" style="background-image:url('images/ig-1.jpg')">
+  <div class="hero-content">
+    <span class="eyebrow">Baltic Region &middot; Est. Tactical Ops</span>
+    <h1>REAL TRAINING.<br><span>REAL RANGE.</span><br>NO SHORTCUTS.</h1>
+    <p class="lead">Baltic Actual runs live-fire shooting range experiences and military-style tactical training across the Baltics — built for those who want the genuine thing, not a simulation.</p>
+    <div class="hero-actions">
+      <a routerLink="/shooting-range" class="btn btn-solid">Book The Range</a>
+      <a href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener" class="btn btn-outline">Follow &#64;baltic_actual</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</header>
+
+<!-- ===== Marquee ===== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Discipline</span><span>Precision</span><span>Tactical Training</span><span>Live-Fire Range</span><span>Baltic Actual</span>
+    <span>Discipline</span><span>Precision</span><span>Tactical Training</span><span>Live-Fire Range</span><span>Baltic Actual</span>
+  </div>
+</div>
+
+<!-- ===== About ===== -->
+<section id="about" class="bg-black">
+  <div class="container about-grid">
+    <div class="about-media" style="background-image:url('images/ig-4.jpg')">
+      <span class="tag">Baltic Actual</span>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow">Who We Are</span>
+      <h2>Built On The Range, Not In A Classroom</h2>
+      <p>Baltic Actual was built for people who want to test themselves against real conditions — a live-fire range, real gear, real instruction. No gimmicks, no simulators standing in for the real thing.</p>
+      <p>Whether you're booking a first-timer session or bringing a full squad for a corporate or group event, every session is run by experienced instructors with safety and precision first.</p>
+      <div class="stat-row">
+        <div><strong>500+</strong><span>Sessions Run</span></div>
+        <div><strong>3</strong><span>Baltic Countries</span></div>
+        <div><strong>100%</strong><span>Live-Fire</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section class="bg-dark bg-texture section-tight">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What We Run</span>
+      <h2>Operations &amp; Experiences</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
+        <h3>Shooting Range Sessions</h3>
+        <p>Live-fire range time for first-timers through experienced shooters, fully supervised.</p>
+      </div>
+      <div class="service-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
+        <h3>Tactical Training</h3>
+        <p>Military-style drills and instruction focused on discipline, control, and real fundamentals.</p>
+      </div>
+      <div class="service-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.2"/><path d="M22 20v-1a4 4 0 0 0-3-3.87"/><path d="M16 3.3a3.2 3.2 0 0 1 0 6.2"/></svg>
+        <h3>Group &amp; Corporate Events</h3>
+        <p>Team-building and private group sessions run under real, controlled conditions.</p>
+      </div>
+      <div class="service-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7l1.5-4h9L18 7"/><path d="M3 7l3 2v12h12V9l3-2-4-3-2 2h-6L7 4 3 7z"/></svg>
+        <h3>Gear &amp; Apparel</h3>
+        <p>Tactical gear and Baltic Actual merch — <a routerLink="/shop" style="color:var(--khaki); text-decoration:underline;">visit the shop</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Instagram / Gallery ===== -->
+<section id="gallery" class="bg-black">
+  <div class="container">
+    <div class="feed-head">
+      <div class="section-head" style="margin-bottom:0;">
+        <span class="eyebrow">&#64;baltic_actual</span>
+        <h2>Take A Look</h2>
+      </div>
+      <a class="feed-follow" href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Follow on Instagram
+      </a>
+    </div>
+
+    <div class="feed-scroll">
+      <!-- To add more shots, copy a .feed-item block and point background-image at a new file in /images -->
+      @for (img of gallery; track img) {
+        <a class="feed-item" href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener" [style.background-image]="'url(images/' + img + ')'">
+          <div class="overlay"><span class="ig-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>View on Instagram</span></div>
+        </a>
+      }
+    </div>
+
+    <div class="feed-cta">
+      <a href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener" class="btn btn-outline">Follow &#64;baltic_actual on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA Banner ===== -->
+<div class="cta-banner" style="background-image:url('images/ig-2.jpg')">
+  <div class="container">
+    <span class="eyebrow" style="justify-content:center;">Ready When You Are</span>
+    <h2>Ready To Get On The Range?</h2>
+    <p>Book a session and find out what real, live-fire training feels like.</p>
+    <a routerLink="/shooting-range" class="btn btn-accent">Book The Shooting Range</a>
+  </div>
+</div>

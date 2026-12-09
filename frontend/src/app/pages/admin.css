@@ -1,0 +1,36 @@
+/* Shared by the admin pages. Uses the site's CSS variables and button classes. */
+.admin-page { padding: 150px 0 90px; min-height: 100vh; }
+.narrow { max-width: 660px; }
+
+.card {
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  padding: 24px;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 16px 0 6px;
+}
+input[type='text'], input[type='password'], input[type='number'], textarea {
+  width: 100%;
+  background: var(--bg-black);
+  color: var(--off-white);
+  border: 1px solid var(--border);
+  padding: 11px 13px;
+  font: inherit;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.field-error { color: var(--danger); font-size: 0.8rem; margin-top: 4px; }
+.error-banner { color: var(--danger); margin: 14px 0; }
+.muted { color: var(--muted); }
+
+.btn-danger { border-color: var(--danger); color: var(--danger); }
+.btn-danger:hover { background: var(--danger); border-color: var(--danger); color: var(--off-white); }
+.btn-sm { padding: 8px 16px; font-size: 0.75rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }

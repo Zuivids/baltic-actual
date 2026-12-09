@@ -19,6 +19,31 @@ Any static file server works, e.g.:
 npx serve .
 ```
 
+## Shop (in progress)
+
+- `backend/` — Spring Boot 3 (Java 21), MariaDB, Flyway, Spring Security. Public catalog API plus admin API. No customer accounts; one admin only.
+- `frontend/` — Angular app: public shop page and admin panel at `/admin`.
+
+Run locally (three terminals):
+
+```powershell
+# 1. database
+cd backend; docker compose up -d
+
+# 2. backend (the admin account is created on first start; password must be 12+ chars)
+$env:ADMIN_USERNAME = "admin"; $env:ADMIN_PASSWORD = "choose-a-long-password"
+cd backend; ..\.tools\apache-maven-3.9.9\bin\mvn spring-boot:run   # or plain `mvn` if installed globally
+
+# 3. frontend (proxies /api and /uploads to :8080)
+cd frontend; npm start
+```
+
+Open http://localhost:3000 (site), http://localhost:3000/shop (shop) and http://localhost:3000/admin (admin).
+
+The Angular app now contains the whole site (home, shop, shooting range) and reuses `css/` and `images/`
+from the project root, so the old static pages (`index.html`, `shop.html`, `shooting-range.html`) are no
+longer served. Do not run `npx serve` on port 3000 at the same time; `start.bat` will tell you if it is.
+
 ## To do / placeholders to replace
 
 - **Contact email**: `info@balticactual.com` is a placeholder in the footer, shop, and shooting-range pages — swap for the real address/phone.

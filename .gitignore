@@ -1,0 +1,26 @@
+# --- local tooling and build output (generated, never commit) ---
+.tools/
+deploy/
+
+# --- secrets / local config (never commit) ---
+config.local.bat
+.env
+.env.*
+*.env
+!*.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# --- IDE and editor files ---
+.idea/
+*.iml
+.vscode/
+.claude/settings.local.json
+
+# --- logs, uploads, OS junk ---
+*.log
+uploads/
+Thumbs.db
+.DS_Store

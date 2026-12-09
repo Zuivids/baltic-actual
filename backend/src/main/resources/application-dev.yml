@@ -1,0 +1,4 @@
+# Active only with SPRING_PROFILES_ACTIVE=dev (start.bat sets it). Never active in a deploy build.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev-seed

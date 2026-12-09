@@ -1,0 +1,7 @@
+target/
+uploads/
+.env
+*.iml
+.idea/
+# Angular build copied in by deploy.bat; never commit it
+src/main/resources/static/
