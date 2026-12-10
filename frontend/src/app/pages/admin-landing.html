@@ -1,0 +1,175 @@
+<section class="admin-page bg-black bg-texture">
+  <div class="container editor">
+    <div class="tabs">
+      <a routerLink="/admin">Products</a>
+      <a routerLink="/admin/orders">Orders</a>
+      <a routerLink="/admin/landing" class="active">Landing page</a>
+    </div>
+    <div class="head">
+      <div>
+        <span class="eyebrow">Admin</span>
+        <h2>Landing page</h2>
+      </div>
+      <div class="head-actions">
+        <a class="btn btn-outline btn-sm" href="/" target="_blank">View page</a>
+      </div>
+    </div>
+
+    @if (loaded()) {
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <!-- ===== Hero ===== -->
+        <fieldset class="panel" formGroupName="hero">
+          <legend>1. Top banner</legend>
+          <div class="with-image">
+            <app-image-field [control]="form.controls.hero.controls.image" />
+            <div class="fields">
+              <label>Small heading <input type="text" formControlName="eyebrow" maxlength="80" /></label>
+              <div class="three">
+                <label>Title line 1 <input type="text" formControlName="titleLine1" maxlength="40" /></label>
+                <label>Highlighted line <input type="text" formControlName="titleHighlight" maxlength="40" /></label>
+                <label>Title line 3 <input type="text" formControlName="titleLine3" maxlength="40" /></label>
+              </div>
+              <label>Intro text <textarea rows="3" formControlName="lead" maxlength="400"></textarea></label>
+              <div class="two">
+                <label>Shooting range button <input type="text" formControlName="primaryButton" maxlength="40" /></label>
+                <label>Instagram button <input type="text" formControlName="secondaryButton" maxlength="40" /></label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ===== Marquee ===== -->
+        <fieldset class="panel">
+          <legend>2. Scrolling words</legend>
+          <div class="chips">
+            @for (word of marquee.controls; track word; let i = $index) {
+              <div class="chip">
+                <input type="text" [formControl]="word" maxlength="40" [attr.aria-label]="'Word ' + (i + 1)" />
+                <button type="button" (click)="removeAt(marquee, i)" [disabled]="marquee.length === 1" aria-label="Remove">×</button>
+              </div>
+            }
+          </div>
+          @if (marquee.length < limits.words) {
+            <button class="add" type="button" (click)="addWord()">+ Add word</button>
+          }
+        </fieldset>
+
+        <!-- ===== About ===== -->
+        <fieldset class="panel" formGroupName="about">
+          <legend>3. About</legend>
+          <div class="with-image">
+            <app-image-field [control]="form.controls.about.controls.image" />
+            <div class="fields">
+              <div class="two">
+                <label>Small heading <input type="text" formControlName="eyebrow" maxlength="80" /></label>
+                <label>Label on the picture <input type="text" formControlName="tag" maxlength="40" /></label>
+              </div>
+              <label>Title <input type="text" formControlName="title" maxlength="120" /></label>
+
+              @for (p of paragraphs.controls; track p; let i = $index) {
+                <div class="row">
+                  <label>Paragraph {{ i + 1 }} <textarea rows="3" [formControl]="p" maxlength="600"></textarea></label>
+                  <button class="remove" type="button" (click)="removeAt(paragraphs, i)" [disabled]="paragraphs.length === 1">Remove</button>
+                </div>
+              }
+              @if (paragraphs.length < limits.paragraphs) {
+                <button class="add" type="button" (click)="addParagraph()">+ Add paragraph</button>
+              }
+
+              <div formArrayName="stats">
+                @for (stat of stats.controls; track stat; let i = $index) {
+                  <div class="row" [formGroupName]="i">
+                    <label class="short">Number <input type="text" formControlName="value" maxlength="12" /></label>
+                    <label>Caption <input type="text" formControlName="label" maxlength="40" /></label>
+                    <button class="remove" type="button" (click)="removeAt(stats, i)">Remove</button>
+                  </div>
+                }
+              </div>
+              @if (stats.length < limits.stats) {
+                <button class="add" type="button" (click)="addStat()">+ Add number</button>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ===== Services ===== -->
+        <fieldset class="panel" formGroupName="services">
+          <legend>4. Services</legend>
+          <div class="two">
+            <label>Small heading <input type="text" formControlName="eyebrow" maxlength="80" /></label>
+            <label>Title <input type="text" formControlName="title" maxlength="120" /></label>
+          </div>
+          <div class="two" formArrayName="cards">
+            @for (card of cards.controls; track card; let i = $index) {
+              <div class="card" [formGroupName]="i">
+                <label>Card {{ i + 1 }} title <input type="text" formControlName="title" maxlength="60" /></label>
+                <label>Card {{ i + 1 }} text <textarea rows="3" formControlName="text" maxlength="300"></textarea></label>
+                @if (i === 3) {
+                  <p class="muted hint">A "visit the shop" link is added after this text.</p>
+                }
+              </div>
+            }
+          </div>
+        </fieldset>
+
+        <!-- ===== Gallery ===== -->
+        <fieldset class="panel" formGroupName="gallery">
+          <legend>5. Gallery</legend>
+          <div class="two">
+            <label>Small heading <input type="text" formControlName="eyebrow" maxlength="80" /></label>
+            <label>Title <input type="text" formControlName="title" maxlength="120" /></label>
+          </div>
+          <div class="gallery">
+            @for (image of images.controls; track image; let i = $index) {
+              <div class="shot">
+                <div class="thumb" [style.background-image]="'url(' + image.value + ')'"></div>
+                <div class="shot-actions">
+                  <button type="button" (click)="moveImage(i, -1)" [disabled]="i === 0" aria-label="Move left">←</button>
+                  <button type="button" (click)="removeAt(images, i)" [disabled]="images.length === 1">Remove</button>
+                  <button type="button" (click)="moveImage(i, 1)" [disabled]="i === images.length - 1" aria-label="Move right">→</button>
+                </div>
+              </div>
+            }
+            @if (images.length < limits.images) {
+              <label class="shot new">
+                + Add pictures
+                <input type="file" multiple accept="image/jpeg,image/png,image/webp" (change)="addImage($event)" />
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <!-- ===== CTA ===== -->
+        <fieldset class="panel" formGroupName="cta">
+          <legend>6. Bottom banner</legend>
+          <div class="with-image">
+            <app-image-field [control]="form.controls.cta.controls.image" />
+            <div class="fields">
+              <label>Small heading <input type="text" formControlName="eyebrow" maxlength="80" /></label>
+              <label>Title <input type="text" formControlName="title" maxlength="120" /></label>
+              <label>Text <textarea rows="2" formControlName="text" maxlength="300"></textarea></label>
+              <label>Button <input type="text" formControlName="button" maxlength="40" /></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="save-bar">
+          <div aria-live="polite">
+            @if (error()) {
+              <span class="error-banner">{{ error() }}</span>
+            } @else if (saved()) {
+              <span class="ok">Saved. The landing page is updated.</span>
+            } @else {
+              <span class="muted">Changes appear on the site after you save.</span>
+            }
+          </div>
+          <button class="btn btn-accent" type="submit" [disabled]="busy()">{{ busy() ? 'Saving…' : 'Save changes' }}</button>
+        </div>
+      </form>
+    } @else if (error()) {
+      <p class="error-banner">{{ error() }}</p>
+    } @else {
+      <p class="muted">Loading…</p>
+    }
+  </div>
+</section>

@@ -13,6 +13,7 @@ import { AdminProduct, formatMoney } from '../core/models';
         <div class="tabs">
           <a routerLink="/admin" class="active">Products</a>
           <a routerLink="/admin/orders">Orders</a>
+          <a routerLink="/admin/landing">Landing page</a>
         </div>
         <div class="head">
           <div>

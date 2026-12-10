@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { LandingContent } from '../core/landing';
 
 @Component({
   selector: 'app-home',
@@ -7,6 +8,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './home.html',
 })
 export class HomePage {
-  // files in /images (project root); add more here to extend the gallery
-  readonly gallery = ['ig-1.jpg', 'ig-2.jpg', 'ig-4.jpg', 'ig-5.jpg', 'ig-6.jpg'];
+  /** Edited in the admin panel; loaded by the route before this page is created. */
+  readonly c: LandingContent | null = inject(ActivatedRoute).snapshot.data['content'];
 }

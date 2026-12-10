@@ -20,6 +20,7 @@ const DEFAULT_SIZE = 20;
         <div class="tabs">
           <a routerLink="/admin">Products</a>
           <a routerLink="/admin/orders" class="active">Orders</a>
+          <a routerLink="/admin/landing">Landing page</a>
         </div>
         <div class="head">
           <div>

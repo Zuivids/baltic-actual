@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 import { adminGuard } from './core/admin.guard';
+import { landingResolver } from './core/landing';
 
 export const routes: Routes = [
   {
     path: '', pathMatch: 'full',
     title: 'Baltic Actual — Tactical Training & Shooting Range Experiences',
+    resolve: { content: landingResolver },
     loadComponent: () => import('./pages/home').then((m) => m.HomePage),
   },
   { path: 'shop', title: 'Shop | Baltic Actual', loadComponent: () => import('./pages/shop').then((m) => m.ShopPage) },
@@ -35,6 +37,7 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     children: [
       { path: '', pathMatch: 'full', loadComponent: () => import('./pages/admin-products').then((m) => m.AdminProductsPage) },
+      { path: 'landing', loadComponent: () => import('./pages/admin-landing').then((m) => m.AdminLandingPage) },
       { path: 'orders', loadComponent: () => import('./pages/admin-orders').then((m) => m.AdminOrdersPage) },
       { path: 'orders/:id', loadComponent: () => import('./pages/admin-order').then((m) => m.AdminOrderPage) },
       { path: 'products/new', loadComponent: () => import('./pages/admin-product-form').then((m) => m.AdminProductFormPage) },

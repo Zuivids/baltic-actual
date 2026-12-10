@@ -1,12 +1,13 @@
+@if (c) {
 <!-- ===== Hero ===== -->
-<header class="hero" style="background-image:url('images/ig-1.jpg')">
+<header class="hero" [style.background-image]="'url(' + c.hero.image + ')'">
   <div class="hero-content">
-    <span class="eyebrow">Baltic Region &middot; Est. Tactical Ops</span>
-    <h1>REAL TRAINING.<br><span>REAL RANGE.</span><br>NO SHORTCUTS.</h1>
-    <p class="lead">Baltic Actual runs live-fire shooting range experiences and military-style tactical training across the Baltics — built for those who want the genuine thing, not a simulation.</p>
+    <span class="eyebrow">{{ c.hero.eyebrow }}</span>
+    <h1>{{ c.hero.titleLine1 }}<br><span>{{ c.hero.titleHighlight }}</span><br>{{ c.hero.titleLine3 }}</h1>
+    <p class="lead">{{ c.hero.lead }}</p>
     <div class="hero-actions">
-      <a routerLink="/shooting-range" class="btn btn-solid">Book The Range</a>
-      <a href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener" class="btn btn-outline">Follow &#64;baltic_actual</a>
+      <a routerLink="/shooting-range" class="btn btn-solid">{{ c.hero.primaryButton }}</a>
+      <a href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener" class="btn btn-outline">{{ c.hero.secondaryButton }}</a>
     </div>
   </div>
   <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
@@ -15,26 +16,31 @@
 <!-- ===== Marquee ===== -->
 <div class="marquee">
   <div class="marquee-track">
-    <span>Discipline</span><span>Precision</span><span>Tactical Training</span><span>Live-Fire Range</span><span>Baltic Actual</span>
-    <span>Discipline</span><span>Precision</span><span>Tactical Training</span><span>Live-Fire Range</span><span>Baltic Actual</span>
+    <!-- twice, so the scrolling loop has no gap -->
+    @for (copy of [1, 2]; track copy) {
+      @for (word of c.marquee; track $index) {
+        <span>{{ word }}</span>
+      }
+    }
   </div>
 </div>
 
 <!-- ===== About ===== -->
 <section id="about" class="bg-black">
   <div class="container about-grid">
-    <div class="about-media" style="background-image:url('images/ig-4.jpg')">
-      <span class="tag">Baltic Actual</span>
+    <div class="about-media" [style.background-image]="'url(' + c.about.image + ')'">
+      <span class="tag">{{ c.about.tag }}</span>
     </div>
     <div class="about-copy">
-      <span class="eyebrow">Who We Are</span>
-      <h2>Built On The Range, Not In A Classroom</h2>
-      <p>Baltic Actual was built for people who want to test themselves against real conditions — a live-fire range, real gear, real instruction. No gimmicks, no simulators standing in for the real thing.</p>
-      <p>Whether you're booking a first-timer session or bringing a full squad for a corporate or group event, every session is run by experienced instructors with safety and precision first.</p>
+      <span class="eyebrow">{{ c.about.eyebrow }}</span>
+      <h2>{{ c.about.title }}</h2>
+      @for (p of c.about.paragraphs; track $index) {
+        <p>{{ p }}</p>
+      }
       <div class="stat-row">
-        <div><strong>500+</strong><span>Sessions Run</span></div>
-        <div><strong>3</strong><span>Baltic Countries</span></div>
-        <div><strong>100%</strong><span>Live-Fire</span></div>
+        @for (stat of c.about.stats; track $index) {
+          <div><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div>
+        }
       </div>
     </div>
   </div>
@@ -44,29 +50,29 @@
 <section class="bg-dark bg-texture section-tight">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">What We Run</span>
-      <h2>Operations &amp; Experiences</h2>
+      <span class="eyebrow">{{ c.services.eyebrow }}</span>
+      <h2>{{ c.services.title }}</h2>
     </div>
     <div class="services-grid">
       <div class="service-card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/><line x1="12" y1="1" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="1" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="23" y2="12"/></svg>
-        <h3>Shooting Range Sessions</h3>
-        <p>Live-fire range time for first-timers through experienced shooters, fully supervised.</p>
+        <h3>{{ c.services.cards[0].title }}</h3>
+        <p>{{ c.services.cards[0].text }}</p>
       </div>
       <div class="service-card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
-        <h3>Tactical Training</h3>
-        <p>Military-style drills and instruction focused on discipline, control, and real fundamentals.</p>
+        <h3>{{ c.services.cards[1].title }}</h3>
+        <p>{{ c.services.cards[1].text }}</p>
       </div>
       <div class="service-card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="3.2"/><path d="M22 20v-1a4 4 0 0 0-3-3.87"/><path d="M16 3.3a3.2 3.2 0 0 1 0 6.2"/></svg>
-        <h3>Group &amp; Corporate Events</h3>
-        <p>Team-building and private group sessions run under real, controlled conditions.</p>
+        <h3>{{ c.services.cards[2].title }}</h3>
+        <p>{{ c.services.cards[2].text }}</p>
       </div>
       <div class="service-card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7l1.5-4h9L18 7"/><path d="M3 7l3 2v12h12V9l3-2-4-3-2 2h-6L7 4 3 7z"/></svg>
-        <h3>Gear &amp; Apparel</h3>
-        <p>Tactical gear and Baltic Actual merch — <a routerLink="/shop" style="color:var(--khaki); text-decoration:underline;">visit the shop</a>.</p>
+        <h3>{{ c.services.cards[3].title }}</h3>
+        <p>{{ c.services.cards[3].text }} <a routerLink="/shop" style="color:var(--khaki); text-decoration:underline;">visit the shop</a>.</p>
       </div>
     </div>
   </div>
@@ -77,8 +83,8 @@
   <div class="container">
     <div class="feed-head">
       <div class="section-head" style="margin-bottom:0;">
-        <span class="eyebrow">&#64;baltic_actual</span>
-        <h2>Take A Look</h2>
+        <span class="eyebrow">{{ c.gallery.eyebrow }}</span>
+        <h2>{{ c.gallery.title }}</h2>
       </div>
       <a class="feed-follow" href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
@@ -87,9 +93,8 @@
     </div>
 
     <div class="feed-scroll">
-      <!-- To add more shots, copy a .feed-item block and point background-image at a new file in /images -->
-      @for (img of gallery; track img) {
-        <a class="feed-item" href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener" [style.background-image]="'url(images/' + img + ')'">
+      @for (img of c.gallery.images; track $index) {
+        <a class="feed-item" href="https://www.instagram.com/baltic_actual/" target="_blank" rel="noopener" [style.background-image]="'url(' + img + ')'">
           <div class="overlay"><span class="ig-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>View on Instagram</span></div>
         </a>
       }
@@ -102,11 +107,18 @@
 </section>
 
 <!-- ===== CTA Banner ===== -->
-<div class="cta-banner" style="background-image:url('images/ig-2.jpg')">
+<div class="cta-banner" [style.background-image]="'url(' + c.cta.image + ')'">
   <div class="container">
-    <span class="eyebrow" style="justify-content:center;">Ready When You Are</span>
-    <h2>Ready To Get On The Range?</h2>
-    <p>Book a session and find out what real, live-fire training feels like.</p>
-    <a routerLink="/shooting-range" class="btn btn-accent">Book The Shooting Range</a>
+    <span class="eyebrow" style="justify-content:center;">{{ c.cta.eyebrow }}</span>
+    <h2>{{ c.cta.title }}</h2>
+    <p>{{ c.cta.text }}</p>
+    <a routerLink="/shooting-range" class="btn btn-accent">{{ c.cta.button }}</a>
   </div>
 </div>
+} @else {
+<section class="bg-black bg-texture" style="padding-top:170px; min-height:70vh;">
+  <div class="container">
+    <p style="color:var(--muted);">The page could not be loaded. Please try again shortly.</p>
+  </div>
+</section>
+}
