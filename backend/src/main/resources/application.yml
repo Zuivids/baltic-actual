@@ -44,6 +44,8 @@ app:
   shipping:
     # Omniva terminal delivery price in cents. 0 until the real Omniva tariff is known.
     omniva-terminal-cents: ${SHIPPING_OMNIVA_TERMINAL_CENTS:0}
+    # public list of Omniva parcel terminals, reloaded daily
+    omniva-locations-url: ${OMNIVA_LOCATIONS_URL:https://www.omniva.ee/locations.json}
   upload-dir: ${UPLOAD_DIR:./uploads}
   # Single admin account, created on first start if none exists.
   # Provide via environment; nothing is hard-coded.

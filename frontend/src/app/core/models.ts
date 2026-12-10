@@ -70,6 +70,15 @@ export interface Quote {
   checkoutAllowed: boolean;
 }
 
+/** Omniva parcel terminal, as returned by GET /api/shipping/omniva/terminals. */
+export interface Terminal {
+  id: string;
+  name: string;
+  country: 'EE' | 'LV' | 'LT';
+  region: string;
+  address: string;
+}
+
 /** Mirrors CheckoutRequest. */
 export interface CheckoutRequest {
   items: CartItem[];
@@ -115,6 +124,7 @@ export interface AdminOrder extends AdminOrderSummary {
   customerPhone: string;
   shippingMethod: 'OMNIVA_PARCEL_TERMINAL';
   terminalId: string;
+  terminalName: string | null;
   items: Order['items'];
   subtotalCents: number;
   shippingCents: number;

@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
-  AdminOrder, AdminOrderSummary, AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, Product, ProductRequest, Quote,
+  AdminOrder, AdminOrderSummary, AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, Product, ProductRequest, Quote, Terminal,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -14,6 +14,9 @@ export class ShopApi {
   }
   quote(items: CartItem[]) {
     return firstValueFrom(this.http.post<Quote>('/api/cart/quote', { items }));
+  }
+  terminals() {
+    return firstValueFrom(this.http.get<Terminal[]>('/api/shipping/omniva/terminals'));
   }
   checkout(req: CheckoutRequest) {
     return firstValueFrom(this.http.post<CheckoutResponse>('/api/orders', req));

@@ -47,6 +47,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*").permitAll()
                 .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/shipping/omniva/terminals").permitAll()
                 // guest checkout: no login, protected by CSRF, validation and server-side pricing
                 .requestMatchers(HttpMethod.POST, "/api/cart/quote", "/api/orders").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/orders/*").permitAll()

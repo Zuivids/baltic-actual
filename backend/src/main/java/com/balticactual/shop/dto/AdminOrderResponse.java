@@ -19,6 +19,7 @@ public record AdminOrderResponse(
         String customerPhone,
         ShippingMethod shippingMethod,
         String terminalId,
+        String terminalName,
         List<OrderResponse.Line> items,
         int subtotalCents,
         int shippingCents,
@@ -46,7 +47,7 @@ public record AdminOrderResponse(
         return new AdminOrderResponse(
                 o.getId(), o.getOrderNumber(), o.getPublicId(), o.getStatus(),
                 o.getCustomerName(), o.getCustomerEmail(), o.getCustomerPhone(),
-                o.getShippingMethod(), o.getTerminalId(),
+                o.getShippingMethod(), o.getTerminalId(), o.getTerminalName(),
                 o.getItems().stream()
                         .map(i -> new OrderResponse.Line(i.getProductName(), i.getUnitPriceCents(), i.getQuantity(), i.getLineTotalCents()))
                         .toList(),

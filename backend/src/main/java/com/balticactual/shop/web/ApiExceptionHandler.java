@@ -3,6 +3,8 @@ package com.balticactual.shop.web;
 import com.balticactual.shop.service.ConflictException;
 import com.balticactual.shop.service.NotFoundException;
 import com.balticactual.shop.service.PaymentsUnavailableException;
+import com.balticactual.shop.service.TerminalsUnavailableException;
+import com.balticactual.shop.service.UnknownTerminalException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -35,6 +37,16 @@ public class ApiExceptionHandler {
     @ExceptionHandler(PaymentsUnavailableException.class)
     public ResponseEntity<Map<String, Object>> paymentsUnavailable(PaymentsUnavailableException e) {
         return body(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(TerminalsUnavailableException.class)
+    public ResponseEntity<Map<String, Object>> terminalsUnavailable(TerminalsUnavailableException e) {
+        return body(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(UnknownTerminalException.class)
+    public ResponseEntity<Map<String, Object>> unknownTerminal(UnknownTerminalException e) {
+        return body(HttpStatus.BAD_REQUEST, "Validation failed", Map.of("shipping.terminalId", e.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -1,16 +1,16 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ShopApi } from '../core/api';
 import { CartService } from '../core/cart';
-import { ApiError, Quote, formatMoney } from '../core/models';
+import { ApiError, Quote, Terminal, formatMoney } from '../core/models';
 
 const MESSAGES = {
   name: 'Enter your name.',
   email: 'Enter a valid email address.',
   phone: 'Enter a valid phone number.',
-  terminalId: 'Enter the terminal ID (letters, digits, - or _).',
+  terminalId: 'Choose a parcel terminal.',
   termsAccepted: 'You must accept the terms.',
 };
 
@@ -48,8 +48,31 @@ const MESSAGES = {
             <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="20" />
             @if (invalid('phone', 'customer.phone'); as message) { <div class="field-error">{{ message }}</div> }
 
-            <label for="terminal">Omniva parcel terminal ID</label>
-            <input id="terminal" type="text" formControlName="terminalId" maxlength="64" />
+            <label for="country">Delivery country</label>
+            <select id="country" [value]="country()" (change)="chooseCountry($any($event.target).value)">
+              <option value="" disabled>Choose a country</option>
+              <option value="LV">Latvia</option>
+              <option value="LT">Lithuania</option>
+              <option value="EE">Estonia</option>
+            </select>
+
+            <label for="terminal">Omniva parcel terminal</label>
+            <select id="terminal" formControlName="terminalId">
+              <option value="" disabled>{{ country() ? 'Choose a terminal' : 'Choose a country first' }}</option>
+              @for (g of regions(); track g.region) {
+                <optgroup [label]="g.region">
+                  @for (t of g.terminals; track t.id) {
+                    <option [value]="t.id">{{ t.name }}{{ t.address ? ' — ' + t.address : '' }}</option>
+                  }
+                </optgroup>
+              }
+            </select>
+            @if (terminalsFailed()) {
+              <div class="field-error">
+                Could not load parcel terminals.
+                <button class="link-btn" type="button" (click)="loadTerminals()">Try again</button>
+              </div>
+            }
             @if (invalid('terminalId', 'shipping.terminalId'); as message) { <div class="field-error">{{ message }}</div> }
 
             <label class="check">
@@ -86,17 +109,48 @@ export class CheckoutPage {
   readonly submitted = signal(false);
   private serverFields = signal<Record<string, string>>({});
 
+  private terminals = signal<Terminal[]>([]);
+  readonly terminalsFailed = signal(false);
+  readonly country = signal('');
+  /** Terminals of the chosen country, grouped by region (the server sends them sorted). */
+  readonly regions = computed(() => {
+    const groups: { region: string; terminals: Terminal[] }[] = [];
+    for (const t of this.terminals()) {
+      if (t.country !== this.country()) continue;
+      const region = t.region || 'Other';
+      const last = groups[groups.length - 1];
+      if (last?.region === region) last.terminals.push(t);
+      else groups.push({ region, terminals: [t] });
+    }
+    return groups;
+  });
+
   // mirrors the backend validation; the server checks again
   readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.pattern(/.*\S.*/)]],
     email: ['', [Validators.required, Validators.email]],
     phone: ['', [Validators.required, Validators.pattern(/^\+?[0-9 ()-]{6,20}$/)]],
-    terminalId: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9_-]+$/)]],
+    terminalId: ['', Validators.required],
     termsAccepted: [false, Validators.requiredTrue],
   });
 
   constructor() {
     this.load();
+    this.loadTerminals();
+  }
+
+  chooseCountry(country: string) {
+    this.country.set(country);
+    this.form.controls.terminalId.reset();
+  }
+
+  async loadTerminals() {
+    this.terminalsFailed.set(false);
+    try {
+      this.terminals.set(await this.api.terminals());
+    } catch {
+      this.terminalsFailed.set(true);
+    }
   }
 
   money(cents: number, currency: string) {
@@ -120,7 +174,7 @@ export class CheckoutPage {
       const result = await this.api.checkout({
         items: this.cart.items(),
         customer: { name: v.name.trim(), email: v.email.trim(), phone: v.phone.trim() },
-        shipping: { method: 'OMNIVA_PARCEL_TERMINAL', terminalId: v.terminalId.trim() },
+        shipping: { method: 'OMNIVA_PARCEL_TERMINAL', terminalId: v.terminalId },
         termsAccepted: v.termsAccepted,
       });
       this.cart.markOrdered(result.orderId);

@@ -42,6 +42,7 @@ public class OrderService {
     private final ShopOrderRepository orders;
     private final PaymentRepository payments;
     private final ObjectProvider<PaymentProvider> paymentProvider;
+    private final OmnivaTerminalService terminals;
     private final int omnivaShippingCents;
     private final Duration paymentTimeout;
 
@@ -49,12 +50,14 @@ public class OrderService {
                         ShopOrderRepository orders,
                         PaymentRepository payments,
                         ObjectProvider<PaymentProvider> paymentProvider,
+                        OmnivaTerminalService terminals,
                         @Value("${app.shipping.omniva-terminal-cents}") int omnivaShippingCents,
                         @Value("${app.orders.payment-timeout-minutes}") long paymentTimeoutMinutes) {
         this.products = products;
         this.orders = orders;
         this.payments = payments;
         this.paymentProvider = paymentProvider;
+        this.terminals = terminals;
         this.omnivaShippingCents = omnivaShippingCents;
         this.paymentTimeout = Duration.ofMinutes(paymentTimeoutMinutes);
     }
@@ -103,6 +106,11 @@ public class OrderService {
             throw new PaymentsUnavailableException();
         }
 
+        OmnivaTerminalService.Terminal terminal = terminals.find(req.shipping().terminalId());
+        if (terminal == null) {
+            throw new UnknownTerminalException();
+        }
+
         ShopOrder order = new ShopOrder();
         order.setPublicId(UUID.randomUUID().toString());
         order.setStatus(OrderStatus.PENDING_PAYMENT);
@@ -110,7 +118,8 @@ public class OrderService {
         order.setCustomerEmail(req.customer().email().trim().toLowerCase(Locale.ROOT));
         order.setCustomerPhone(req.customer().phone().trim());
         order.setShippingMethod(req.shipping().method());
-        order.setTerminalId(req.shipping().terminalId());
+        order.setTerminalId(terminal.id());
+        order.setTerminalName(terminal.label());
         order.setTermsAcceptedAt(Instant.now());
 
         // TreeMap = stable slug order, so concurrent checkouts touch rows in the same order.

@@ -37,6 +37,9 @@ public class ShopOrder {
     @Column(name = "terminal_id", length = 64)
     private String terminalId;
 
+    @Column(name = "terminal_name")
+    private String terminalName;
+
     @Column(name = "subtotal_cents", nullable = false)
     private int subtotalCents;
 
@@ -98,6 +101,8 @@ public class ShopOrder {
     public void setShippingMethod(ShippingMethod shippingMethod) { this.shippingMethod = shippingMethod; }
     public String getTerminalId() { return terminalId; }
     public void setTerminalId(String terminalId) { this.terminalId = terminalId; }
+    public String getTerminalName() { return terminalName; }
+    public void setTerminalName(String terminalName) { this.terminalName = terminalName; }
     public int getSubtotalCents() { return subtotalCents; }
     public void setSubtotalCents(int subtotalCents) { this.subtotalCents = subtotalCents; }
     public int getShippingCents() { return shippingCents; }

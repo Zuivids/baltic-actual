@@ -30,7 +30,10 @@ import { AdminOrder, ORDER_STATUS_LABELS, formatMoney } from '../core/models';
 
           <div class="card">
             <span class="eyebrow">Delivery</span>
-            <div>Omniva parcel terminal: {{ o.terminalId }}</div>
+            <div>Omniva parcel terminal: {{ o.terminalName ?? o.terminalId }}</div>
+            @if (o.terminalName) {
+              <div class="muted">ID {{ o.terminalId }}</div>
+            }
           </div>
 
           <div class="card table-wrap">

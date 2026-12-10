@@ -20,11 +20,11 @@
 .totals .total { font-family: var(--font-head); font-size: 1.2rem; color: var(--khaki); }
 
 label { display: block; font-size: 0.8rem; color: var(--muted); margin: 16px 0 6px; }
-input[type='text'], input[type='email'], input[type='tel'] {
+input[type='text'], input[type='email'], input[type='tel'], select {
   width: 100%; background: var(--bg-black); color: var(--off-white);
   border: 1px solid var(--border); padding: 11px 13px; font: inherit;
 }
-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .check { display: flex; align-items: center; gap: 10px; }
 
 .field-error, .problem, .error-banner { color: var(--danger); }
