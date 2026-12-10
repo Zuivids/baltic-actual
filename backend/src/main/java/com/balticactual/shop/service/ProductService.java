@@ -2,6 +2,7 @@ package com.balticactual.shop.service;
 
 import com.balticactual.shop.domain.Product;
 import com.balticactual.shop.dto.ProductRequest;
+import com.balticactual.shop.repo.OrderItemRepository;
 import com.balticactual.shop.repo.ProductRepository;
 import java.text.Normalizer;
 import java.util.List;
@@ -13,9 +14,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProductService {
 
     private final ProductRepository repo;
+    private final OrderItemRepository orderItems;
 
-    public ProductService(ProductRepository repo) {
+    public ProductService(ProductRepository repo, OrderItemRepository orderItems) {
         this.repo = repo;
+        this.orderItems = orderItems;
     }
 
     @Transactional(readOnly = true)
@@ -56,7 +59,12 @@ public class ProductService {
 
     @Transactional
     public void delete(Long id) {
-        repo.delete(get(id));
+        Product p = get(id);
+        // Products that appear on orders must stay, or old orders would lose their history.
+        if (orderItems.existsByProductId(id)) {
+            throw new ConflictException("This product is on existing orders. Hide it instead of deleting it.");
+        }
+        repo.delete(p);
     }
 
     private void apply(Product p, ProductRequest req) {

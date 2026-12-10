@@ -35,6 +35,15 @@ server:
     include-message: never
 
 app:
+  # "none" = no payment provider, checkout answers 503. The dev profile sets "mock". Klix comes later.
+  payment:
+    provider: ${PAYMENT_PROVIDER:none}
+  orders:
+    # unpaid orders are cancelled after this long and their stock is released
+    payment-timeout-minutes: ${ORDER_PAYMENT_TIMEOUT_MINUTES:30}
+  shipping:
+    # Omniva terminal delivery price in cents. 0 until the real Omniva tariff is known.
+    omniva-terminal-cents: ${SHIPPING_OMNIVA_TERMINAL_CENTS:0}
   upload-dir: ${UPLOAD_DIR:./uploads}
   # Single admin account, created on first start if none exists.
   # Provide via environment; nothing is hard-coded.

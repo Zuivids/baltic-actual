@@ -1,12 +1,15 @@
 package com.balticactual.shop.web;
 
+import com.balticactual.shop.service.ConflictException;
 import com.balticactual.shop.service.NotFoundException;
+import com.balticactual.shop.service.PaymentsUnavailableException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -24,12 +27,28 @@ public class ApiExceptionHandler {
         return body(HttpStatus.NOT_FOUND, e.getMessage(), null);
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<Map<String, Object>> conflict(ConflictException e) {
+        return body(HttpStatus.CONFLICT, e.getMessage(), null);
+    }
+
+    @ExceptionHandler(PaymentsUnavailableException.class)
+    public ResponseEntity<Map<String, Object>> paymentsUnavailable(PaymentsUnavailableException e) {
+        return body(HttpStatus.SERVICE_UNAVAILABLE, e.getMessage(), null);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> invalid(MethodArgumentNotValidException e) {
         Map<String, String> fields = new LinkedHashMap<>();
         e.getBindingResult().getFieldErrors()
                 .forEach(f -> fields.putIfAbsent(f.getField(), f.getDefaultMessage()));
         return body(HttpStatus.BAD_REQUEST, "Validation failed", fields);
+    }
+
+    /** Malformed JSON, wrong types, unknown enum values. */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Map<String, Object>> unreadable() {
+        return body(HttpStatus.BAD_REQUEST, "Malformed request", null);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

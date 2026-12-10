@@ -47,6 +47,11 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*").permitAll()
                 .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
+                // guest checkout: no login, protected by CSRF, validation and server-side pricing
+                .requestMatchers(HttpMethod.POST, "/api/cart/quote", "/api/orders").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/orders/*").permitAll()
+                // only exists in the dev profile (MockPaymentController is conditional)
+                .requestMatchers(HttpMethod.POST, "/api/payments/mock/*/pay").permitAll()
                 .requestMatchers("/api/admin/login").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").denyAll()   // anything not listed above stays closed
