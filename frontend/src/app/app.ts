@@ -1,7 +1,7 @@
 import { Component, HostListener, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { filter, map } from 'rxjs';
+import { filter, map, tap } from 'rxjs';
 import { AuthService } from './core/api';
 import { CartService } from './core/cart';
 
@@ -22,16 +22,25 @@ export class App {
     this.router.events.pipe(
       filter((e) => e instanceof NavigationEnd),
       map((e) => e.urlAfterRedirects),
+      // a new page may not fire a scroll event, so look again once it is drawn
+      tap(() => setTimeout(() => this.onScroll())),
     ),
     { initialValue: '' },
   );
   /** Recolours the navbar while a logged-in admin is inside the admin panel. */
   readonly adminMode = computed(() => !!this.auth.username() && /^\/admin(\/|\?|$)/.test(this.url()));
 
-  // same behaviour as the static site's js/script.js
+  private readonly section = signal<'home' | 'about' | 'gallery'>('home');
+  /** The part of the home page being read, underlined in the navbar; null on other pages. */
+  readonly homeSection = computed(() => (/^\/([?#]|$)/.test(this.url()) ? this.section() : null));
+
   @HostListener('window:scroll')
   onScroll() {
     this.scrolled.set(window.scrollY > 40);
+    // a section counts once its top has passed the upper part of the screen
+    const reached = (id: string) =>
+      (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * 0.4;
+    this.section.set(reached('gallery') ? 'gallery' : reached('about') ? 'about' : 'home');
   }
 
   async logout() {
