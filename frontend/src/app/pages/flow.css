@@ -1,0 +1,35 @@
+/* Shared by cart, checkout, payment and order pages. */
+.flow-page { padding: 150px 0 90px; min-height: 100vh; }
+.narrow { max-width: 760px; }
+.card { background: var(--bg-dark); border: 1px solid var(--border); padding: 24px; margin-bottom: 20px; }
+
+.line { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.line:first-child { padding-top: 0; }
+.line img { width: 64px; height: 64px; border-radius: 4px; background: var(--bg-black); }
+.line .name { flex: 1; min-width: 140px; }
+.line .sum { min-width: 80px; text-align: right; font-family: var(--font-head); color: var(--khaki); }
+
+.qty { display: flex; align-items: center; gap: 8px; }
+.qty button, .link-btn { background: transparent; border: 1px solid var(--border); color: var(--off-white); cursor: pointer; }
+.qty button { width: 32px; height: 32px; }
+.qty button:disabled { opacity: 0.4; cursor: not-allowed; }
+.link-btn { padding: 6px 12px; font-size: 0.8rem; }
+
+.totals { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; margin-top: 16px; }
+.totals.flush { margin-top: 0; }
+.totals .total { font-family: var(--font-head); font-size: 1.2rem; color: var(--khaki); }
+
+label { display: block; font-size: 0.8rem; color: var(--muted); margin: 16px 0 6px; }
+input[type='text'], input[type='email'], input[type='tel'] {
+  width: 100%; background: var(--bg-black); color: var(--off-white);
+  border: 1px solid var(--border); padding: 11px 13px; font: inherit;
+}
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.check { display: flex; align-items: center; gap: 10px; }
+
+.field-error, .problem, .error-banner { color: var(--danger); }
+.field-error { font-size: 0.8rem; margin-top: 4px; }
+.problem { flex-basis: 100%; font-size: 0.85rem; }
+.muted { color: var(--muted); }
+.actions-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }

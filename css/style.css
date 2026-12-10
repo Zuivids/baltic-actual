@@ -592,3 +592,22 @@ footer {
   .contact-box { flex-direction: column; align-items: flex-start; }
   .stat-row { gap: 24px; }
 }
+
+/* ===== Cart badge and admin navbar ===== */
+.nav-cart { position: relative; }
+.nav-cart-count {
+  position: absolute;
+  top: -6px; right: -6px;
+  min-width: 18px; height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--bg-black);
+  font: 600 0.7rem/18px var(--font-body);
+  text-align: center;
+}
+.site-nav.admin-mode,
+.site-nav.admin-mode.scrolled {
+  background: #4a1c0c;
+  border-bottom: 2px solid var(--accent);
+}

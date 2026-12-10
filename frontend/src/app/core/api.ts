@@ -1,7 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AdminProduct, Product, ProductRequest } from './models';
+import {
+  AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, Product, ProductRequest, Quote,
+} from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ShopApi {
@@ -9,6 +11,20 @@ export class ShopApi {
 
   products() {
     return firstValueFrom(this.http.get<Product[]>('/api/products'));
+  }
+  quote(items: CartItem[]) {
+    return firstValueFrom(this.http.post<Quote>('/api/cart/quote', { items }));
+  }
+  checkout(req: CheckoutRequest) {
+    return firstValueFrom(this.http.post<CheckoutResponse>('/api/orders', req));
+  }
+  order(orderId: string) {
+    return firstValueFrom(this.http.get<Order>('/api/orders/' + encodeURIComponent(orderId)));
+  }
+  mockPay(orderId: string, outcome: 'SUCCESS' | 'FAILURE') {
+    return firstValueFrom(
+      this.http.post<Order>('/api/payments/mock/' + encodeURIComponent(orderId) + '/pay', { outcome }),
+    );
   }
 }
 

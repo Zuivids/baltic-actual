@@ -13,6 +13,14 @@ export const routes: Routes = [
     title: 'Shooting Range Booking — Coming Soon | Baltic Actual',
     loadComponent: () => import('./pages/shooting-range').then((m) => m.ShootingRangePage),
   },
+  { path: 'cart', title: 'Cart | Baltic Actual', loadComponent: () => import('./pages/cart').then((m) => m.CartPage) },
+  { path: 'checkout', title: 'Checkout | Baltic Actual', loadComponent: () => import('./pages/checkout').then((m) => m.CheckoutPage) },
+  {
+    path: 'checkout/pay/:orderId',
+    title: 'Test payment | Baltic Actual',
+    loadComponent: () => import('./pages/mock-pay').then((m) => m.MockPayPage),
+  },
+  { path: 'order/:orderId', title: 'Order | Baltic Actual', loadComponent: () => import('./pages/order').then((m) => m.OrderPage) },
 
   // old static-site URLs keep working
   { path: 'index.html', redirectTo: '' },
