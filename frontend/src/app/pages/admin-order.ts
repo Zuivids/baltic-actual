@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AdminApi } from '../core/api';
-import { AdminOrder, ORDER_STATUS_LABELS, formatMoney } from '../core/models';
+import { AdminOrder, ORDER_STATUS_LABELS, OrderStatus, formatMoney } from '../core/models';
 
 @Component({
   selector: 'app-admin-order',
@@ -11,7 +11,7 @@ import { AdminOrder, ORDER_STATUS_LABELS, formatMoney } from '../core/models';
   template: `
     <section class="admin-page bg-black bg-texture">
       <div class="container narrow">
-        <a class="muted" routerLink="/admin/orders">← All orders</a>
+        <a class="muted" routerLink="/admin/orders" [queryParams]="api.ordersView">← All orders</a>
 
         @if (error()) {
           <p class="error-banner">{{ error() }}</p>
@@ -20,6 +20,27 @@ import { AdminOrder, ORDER_STATUS_LABELS, formatMoney } from '../core/models';
         @if (order(); as o) {
           <h2>{{ o.orderNumber }}</h2>
           <p class="muted">{{ labels[o.status] }} · {{ o.createdAt | date: 'dd.MM.yyyy HH:mm' }}</p>
+
+          <div class="card">
+            <span class="eyebrow">Status</span>
+            <div class="status-actions">
+              @switch (o.status) {
+                @case ('PAID') {
+                  <button class="btn btn-accent btn-sm" type="button" [disabled]="busy()" (click)="setStatus('SHIPPED')">Mark as sent</button>
+                }
+                @case ('SHIPPED') {
+                  <button class="btn btn-accent btn-sm" type="button" [disabled]="busy()" (click)="setStatus('DELIVERED')">Mark as delivered</button>
+                  <button class="btn btn-outline btn-sm" type="button" [disabled]="busy()" (click)="setStatus('PAID')">Undo: not sent yet</button>
+                }
+                @case ('DELIVERED') {
+                  <button class="btn btn-outline btn-sm" type="button" [disabled]="busy()" (click)="setStatus('SHIPPED')">Undo: not delivered yet</button>
+                }
+                @default {
+                  <div class="muted">Only paid orders can be marked as sent.</div>
+                }
+              }
+            </div>
+          </div>
 
           <div class="card">
             <span class="eyebrow">Customer</span>
@@ -72,10 +93,12 @@ import { AdminOrder, ORDER_STATUS_LABELS, formatMoney } from '../core/models';
   styles: `
     .card { margin-bottom: 18px; }
     h2 { margin: 18px 0 0; }
+    .status-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   `,
 })
 export class AdminOrderPage {
-  private api = inject(AdminApi);
+  readonly api = inject(AdminApi);
+  readonly busy = signal(false);
 
   readonly labels = ORDER_STATUS_LABELS;
   readonly order = signal<AdminOrder | null>(null);
@@ -86,6 +109,18 @@ export class AdminOrderPage {
       .order(Number(inject(ActivatedRoute).snapshot.paramMap.get('id')))
       .then((o) => this.order.set(o))
       .catch(() => this.error.set('Order not found.'));
+  }
+
+  async setStatus(status: OrderStatus) {
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      this.order.set(await this.api.setOrderStatus(this.order()!.id, status));
+    } catch {
+      this.error.set('Could not change the status. Reload the page and try again.');
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   money(cents: number) {

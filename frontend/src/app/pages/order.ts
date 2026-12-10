@@ -2,11 +2,13 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ShopApi } from '../core/api';
 import { CartService } from '../core/cart';
-import { Order, formatMoney } from '../core/models';
+import { Order, formatMoney, isPaid } from '../core/models';
 
 const STATUS_TEXT: Record<Order['status'], { title: string; text: string }> = {
   PENDING_PAYMENT: { title: 'Awaiting payment', text: 'Your items are reserved for a short time.' },
   PAID: { title: 'Payment received', text: 'Thank you! We will prepare your parcel.' },
+  SHIPPED: { title: 'Order sent', text: 'Your parcel is on its way.' },
+  DELIVERED: { title: 'Order delivered', text: 'Thank you for your order!' },
   PAYMENT_FAILED: { title: 'Payment failed', text: 'Nothing was charged. Your cart is still there, so you can try again.' },
   CANCELLED: { title: 'Order cancelled', text: 'The payment was not completed in time.' },
 };
@@ -36,7 +38,7 @@ const STATUS_TEXT: Record<Order['status'], { title: string; text: string }> = {
           <div class="actions-row">
             @if (o.status === 'PENDING_PAYMENT') {
               <a class="btn btn-accent" [routerLink]="['/checkout/pay', o.orderId]">Continue to payment</a>
-            } @else if (o.status !== 'PAID') {
+            } @else if (!paid(o.status)) {
               <a class="btn btn-accent" routerLink="/cart">Back to cart</a>
             }
             <a class="btn btn-outline" routerLink="/shop">Back to shop</a>
@@ -56,6 +58,7 @@ export class OrderPage {
   private cart = inject(CartService);
 
   readonly status = STATUS_TEXT;
+  readonly paid = isPaid;
   readonly order = signal<Order | null>(null);
   readonly error = signal(false);
 
@@ -63,7 +66,7 @@ export class OrderPage {
     this.api
       .order(inject(ActivatedRoute).snapshot.paramMap.get('orderId')!)
       .then((o) => {
-        if (o.status === 'PAID') this.cart.orderPaid(o.orderId);
+        if (isPaid(o.status)) this.cart.orderPaid(o.orderId);
         this.order.set(o);
       })
       .catch(() => this.error.set(true));

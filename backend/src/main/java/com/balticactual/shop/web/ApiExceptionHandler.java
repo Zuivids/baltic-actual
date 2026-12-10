@@ -16,6 +16,7 @@ import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 /** Returns small, uniform JSON errors and never leaks stack traces or internals. */
@@ -60,6 +61,12 @@ public class ApiExceptionHandler {
     /** Malformed JSON, wrong types, unknown enum values. */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> unreadable() {
+        return body(HttpStatus.BAD_REQUEST, "Malformed request", null);
+    }
+
+    /** A query or path parameter of the wrong type, e.g. an unknown status. */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, Object>> wrongType() {
         return body(HttpStatus.BAD_REQUEST, "Malformed request", null);
     }
 

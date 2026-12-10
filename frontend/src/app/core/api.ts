@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
-  AdminOrder, AdminOrderSummary, AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, Product, ProductRequest, Quote, Terminal,
+  AdminOrder, AdminOrderSummary, AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, OrderStatus, Page, Product, ProductRequest, Quote, Terminal,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -35,8 +35,14 @@ export class ShopApi {
 export class AdminApi {
   private http = inject(HttpClient);
 
-  orders() {
-    return firstValueFrom(this.http.get<AdminOrderSummary[]>('/api/admin/orders'));
+  /** Filters last used on the order list, so "All orders" returns to the same view. */
+  ordersView: Record<string, string> = {};
+
+  orders(params: Record<string, string | number>) {
+    return firstValueFrom(this.http.get<Page<AdminOrderSummary>>('/api/admin/orders', { params }));
+  }
+  setOrderStatus(id: number, status: OrderStatus) {
+    return firstValueFrom(this.http.put<AdminOrder>('/api/admin/orders/' + id + '/status', { status }));
   }
   order(id: number) {
     return firstValueFrom(this.http.get<AdminOrder>('/api/admin/orders/' + id));

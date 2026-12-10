@@ -12,14 +12,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -37,6 +41,13 @@ public class OrderService {
     private static final Pattern UUID_PATTERN =
             Pattern.compile("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$");
     private static final int MAX_LINE_QTY = 20;
+    private static final Pattern ORDER_NUMBER =
+            Pattern.compile("^(?:BA-?)?0*([0-9]{1,15})$", Pattern.CASE_INSENSITIVE);
+    /** Payment states are only ever set by the payment flow, never by hand. */
+    private static final Map<OrderStatus, Set<OrderStatus>> ADMIN_TRANSITIONS = Map.of(
+            OrderStatus.PAID, Set.of(OrderStatus.SHIPPED),
+            OrderStatus.SHIPPED, Set.of(OrderStatus.DELIVERED, OrderStatus.PAID),
+            OrderStatus.DELIVERED, Set.of(OrderStatus.SHIPPED));
 
     private final ProductRepository products;
     private final ShopOrderRepository orders;
@@ -165,9 +176,38 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public List<AdminOrderResponse.Summary> listForAdmin() {
-        return orders.findAllByOrderByIdDesc(PageRequest.of(0, 200)).stream()
-                .map(AdminOrderResponse.Summary::from).toList();
+    public PageResponse<AdminOrderResponse.Summary> listForAdmin(
+            OrderStatus status, Instant from, Instant to, String query, int page, int size) {
+        String q = query == null ? "" : query.trim();
+        String text = null;
+        Long orderId = null;
+        if (!q.isEmpty()) {
+            // "!" escapes the LIKE wildcards, so a typed % or _ is searched for literally
+            text = "%" + q.toLowerCase(Locale.ROOT).replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
+            Matcher number = ORDER_NUMBER.matcher(q);
+            if (number.matches()) {
+                orderId = Long.valueOf(number.group(1));
+            }
+        }
+        PageRequest request = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 100),
+                Sort.by(Sort.Direction.DESC, "id"));
+        Page<ShopOrder> result = orders.search(status, from, to, text, orderId, request);
+        return new PageResponse<>(result.map(AdminOrderResponse.Summary::from).getContent(),
+                result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages());
+    }
+
+    /** Admin moves a paid order along (or one step back, to undo a mistake). */
+    @Transactional
+    public AdminOrderResponse changeStatus(Long id, OrderStatus target) {
+        ShopOrder o = orders.lockById(id).orElseThrow(() -> new NotFoundException("Order not found"));
+        if (o.getStatus() != target) {
+            if (!ADMIN_TRANSITIONS.getOrDefault(o.getStatus(), Set.of()).contains(target)) {
+                throw new ConflictException("Order cannot change from " + o.getStatus() + " to " + target);
+            }
+            log.info("Order {} status {} -> {}", o.getOrderNumber(), o.getStatus(), target);
+            o.setStatus(target);
+        }
+        return AdminOrderResponse.from(o, payments.findByOrderIdOrderByIdAsc(o.getId()));
     }
 
     @Transactional(readOnly = true)
@@ -183,7 +223,7 @@ public class OrderService {
     public OrderResponse markPaid(String publicId) {
         ShopOrder o = lock(publicId);
         switch (o.getStatus()) {
-            case PAID -> { /* already done: idempotent */ }
+            case PAID, SHIPPED, DELIVERED -> { /* already paid: idempotent */ }
             case PENDING_PAYMENT -> {
                 o.setStatus(OrderStatus.PAID);
                 setPaymentStatus(o, PaymentStatus.SUCCEEDED);

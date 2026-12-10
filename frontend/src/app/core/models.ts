@@ -93,11 +93,17 @@ export interface CheckoutResponse {
   paymentUrl: string;
 }
 
+export type OrderStatus =
+  | 'PENDING_PAYMENT' | 'PAID' | 'SHIPPED' | 'DELIVERED' | 'PAYMENT_FAILED' | 'CANCELLED';
+
+/** The customer's money has arrived: paid, or further along. */
+export const isPaid = (status: OrderStatus) => status === 'PAID' || status === 'SHIPPED' || status === 'DELIVERED';
+
 /** Mirrors OrderResponse (public view, no personal data). */
 export interface Order {
   orderId: string;
   orderNumber: string;
-  status: 'PENDING_PAYMENT' | 'PAID' | 'PAYMENT_FAILED' | 'CANCELLED';
+  status: OrderStatus;
   items: { name: string; unitPriceCents: number; quantity: number; lineTotalCents: number }[];
   subtotalCents: number;
   shippingCents: number;
@@ -136,6 +142,16 @@ export interface AdminOrder extends AdminOrderSummary {
 export const ORDER_STATUS_LABELS: Record<Order['status'], string> = {
   PENDING_PAYMENT: 'Awaiting payment',
   PAID: 'Paid',
+  SHIPPED: 'Sent',
+  DELIVERED: 'Delivered',
   PAYMENT_FAILED: 'Payment failed',
   CANCELLED: 'Cancelled',
 };
+
+export interface Page<T> {
+  items: T[];
+  page: number;
+  size: number;
+  totalItems: number;
+  totalPages: number;
+}
