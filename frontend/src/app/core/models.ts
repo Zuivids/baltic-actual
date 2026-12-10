@@ -96,3 +96,36 @@ export interface Order {
   currency: string;
   createdAt: string;
 }
+
+/** Mirrors AdminOrderResponse.Summary. */
+export interface AdminOrderSummary {
+  id: number;
+  orderNumber: string;
+  status: Order['status'];
+  customerName: string;
+  customerEmail: string;
+  totalCents: number;
+  currency: string;
+  createdAt: string;
+}
+
+/** Mirrors AdminOrderResponse. */
+export interface AdminOrder extends AdminOrderSummary {
+  publicId: string;
+  customerPhone: string;
+  shippingMethod: 'OMNIVA_PARCEL_TERMINAL';
+  terminalId: string;
+  items: Order['items'];
+  subtotalCents: number;
+  shippingCents: number;
+  payments: { provider: string; providerRef: string; status: 'PENDING' | 'SUCCEEDED' | 'FAILED'; amountCents: number }[];
+  termsAcceptedAt: string;
+  updatedAt: string;
+}
+
+export const ORDER_STATUS_LABELS: Record<Order['status'], string> = {
+  PENDING_PAYMENT: 'Awaiting payment',
+  PAID: 'Paid',
+  PAYMENT_FAILED: 'Payment failed',
+  CANCELLED: 'Cancelled',
+};

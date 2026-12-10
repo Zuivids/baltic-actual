@@ -34,3 +34,17 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 .btn-sm { padding: 8px 16px; font-size: 0.75rem; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+.head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+.head h2 { margin: 0; }
+.head-actions { display: flex; gap: 10px; }
+.table-wrap { padding: 0; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-family: var(--font-head); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+tbody tr:last-child td { border-bottom: 0; }
+.actions { text-align: right; white-space: nowrap; }
+.actions .btn { margin-left: 8px; }
+.tabs { display: flex; gap: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+.tabs a { padding: 8px 0; font-family: var(--font-head); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs a.active { color: var(--khaki); border-color: var(--accent); }

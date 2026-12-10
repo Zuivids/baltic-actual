@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
-  AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, Product, ProductRequest, Quote,
+  AdminOrder, AdminOrderSummary, AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, Product, ProductRequest, Quote,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -32,6 +32,12 @@ export class ShopApi {
 export class AdminApi {
   private http = inject(HttpClient);
 
+  orders() {
+    return firstValueFrom(this.http.get<AdminOrderSummary[]>('/api/admin/orders'));
+  }
+  order(id: number) {
+    return firstValueFrom(this.http.get<AdminOrder>('/api/admin/orders/' + id));
+  }
   list() {
     return firstValueFrom(this.http.get<AdminProduct[]>('/api/admin/products'));
   }

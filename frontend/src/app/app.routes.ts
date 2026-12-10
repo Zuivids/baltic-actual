@@ -35,6 +35,8 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     children: [
       { path: '', pathMatch: 'full', loadComponent: () => import('./pages/admin-products').then((m) => m.AdminProductsPage) },
+      { path: 'orders', loadComponent: () => import('./pages/admin-orders').then((m) => m.AdminOrdersPage) },
+      { path: 'orders/:id', loadComponent: () => import('./pages/admin-order').then((m) => m.AdminOrderPage) },
       { path: 'products/new', loadComponent: () => import('./pages/admin-product-form').then((m) => m.AdminProductFormPage) },
       { path: 'products/:id', loadComponent: () => import('./pages/admin-product-form').then((m) => m.AdminProductFormPage) },
     ],

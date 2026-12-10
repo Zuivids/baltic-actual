@@ -10,6 +10,10 @@ import { AdminProduct, formatMoney } from '../core/models';
   template: `
     <section class="admin-page bg-black bg-texture">
       <div class="container">
+        <div class="tabs">
+          <a routerLink="/admin" class="active">Products</a>
+          <a routerLink="/admin/orders">Orders</a>
+        </div>
         <div class="head">
           <div>
             <span class="eyebrow">Admin</span>
@@ -50,18 +54,6 @@ import { AdminProduct, formatMoney } from '../core/models';
         </div>
       </div>
     </section>
-  `,
-  styles: `
-    .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
-    .head h2 { margin: 0; }
-    .head-actions { display: flex; gap: 10px; }
-    .table-wrap { padding: 0; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-family: var(--font-head); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
-    tbody tr:last-child td { border-bottom: 0; }
-    .actions { text-align: right; white-space: nowrap; }
-    .actions .btn { margin-left: 8px; }
   `,
 })
 export class AdminProductsPage {
