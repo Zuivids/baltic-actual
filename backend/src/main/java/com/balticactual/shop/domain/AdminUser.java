@@ -20,6 +20,12 @@ public class AdminUser {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
+    @Column(name = "totp_secret", length = 64)
+    private String totpSecret;
+
+    @Column(name = "mfa_enabled", nullable = false)
+    private boolean mfaEnabled;
+
     protected AdminUser() {}
 
     public AdminUser(String username, String passwordHash) {
@@ -30,4 +36,11 @@ public class AdminUser {
     public Long getId() { return id; }
     public String getUsername() { return username; }
     public String getPasswordHash() { return passwordHash; }
+    public String getTotpSecret() { return totpSecret; }
+    public boolean isMfaEnabled() { return mfaEnabled; }
+
+    public void setTotpSecret(String totpSecret) { this.totpSecret = totpSecret; }
+
+    /** Called once the admin has proved their app produces valid codes. */
+    public void enableMfa() { this.mfaEnabled = true; }
 }

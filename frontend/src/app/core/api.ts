@@ -1,8 +1,8 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
-  AdminOrder, AdminOrderSummary, AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, OrderStatus, Page, Product, ProductRequest, Quote, Terminal,
+  LoginStep, AdminOrder, AdminOrderSummary, AdminProduct, CartItem, CheckoutRequest, CheckoutResponse, Order, OrderStatus, Page, Product, ProductRequest, Quote, Terminal,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -90,13 +90,18 @@ export class AuthService {
     }
   }
 
-  async login(username: string, password: string): Promise<void> {
-    const body = new HttpParams().set('username', username).set('password', password);
-    await firstValueFrom(
-      this.http.post('/api/admin/login', body.toString(), {
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      }),
+  /** Step 1: the password. The answer says whether a code is needed. */
+  async login(username: string, password: string): Promise<LoginStep> {
+    const result = await firstValueFrom(
+      this.http.post<LoginStep>('/api/admin/login', { username, password }),
     );
+    if (result.step === 'DONE') this.username.set(username);
+    return result;
+  }
+
+  /** Step 2: the code from the authenticator app. */
+  async verifyCode(username: string, code: string): Promise<void> {
+    await firstValueFrom(this.http.post('/api/admin/login/verify-mfa', { code }));
     this.username.set(username);
   }
 

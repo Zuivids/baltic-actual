@@ -155,3 +155,10 @@ export interface Page<T> {
   totalItems: number;
   totalPages: number;
 }
+
+/** What the login screen does next; secret and otpauthUri only during authenticator setup. */
+export interface LoginStep {
+  step: 'DONE' | 'CODE' | 'SETUP';
+  secret?: string;
+  otpauthUri?: string;
+}

@@ -1,6 +1,7 @@
 package com.balticactual.shop.web;
 
 import com.balticactual.shop.service.ConflictException;
+import com.balticactual.shop.service.LoginException;
 import com.balticactual.shop.service.NotFoundException;
 import com.balticactual.shop.service.PaymentsUnavailableException;
 import com.balticactual.shop.service.TerminalsUnavailableException;
@@ -24,6 +25,11 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 public class ApiExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
+
+    @ExceptionHandler(LoginException.class)
+    public ResponseEntity<Map<String, Object>> login(LoginException e) {
+        return body(e.status(), e.getMessage(), null);
+    }
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<Map<String, Object>> notFound(NotFoundException e) {

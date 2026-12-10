@@ -19,6 +19,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.authentication.session.ChangeSessionIdAuthenticationStrategy;
+import org.springframework.security.web.authentication.session.CompositeSessionAuthenticationStrategy;
+import org.springframework.security.web.authentication.session.SessionAuthenticationStrategy;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
+import org.springframework.security.web.csrf.CsrfFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
@@ -34,7 +41,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http, CookieCsrfTokenRepository csrfTokens,
+                                    SecurityContextRepository contexts, RateLimiter limiter) throws Exception {
         // Eagerly load the CSRF token so the XSRF-TOKEN cookie is set on any response.
         CsrfTokenRequestAttributeHandler csrfHandler = new CsrfTokenRequestAttributeHandler();
         csrfHandler.setCsrfRequestAttributeName(null);
@@ -42,7 +50,7 @@ public class SecurityConfig {
         http
             .cors(Customizer.withDefaults())
             .csrf(csrf -> csrf
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                .csrfTokenRepository(csrfTokens)
                 .csrfTokenRequestHandler(csrfHandler))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*").permitAll()
@@ -54,14 +62,13 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/orders/*").permitAll()
                 // only exists in the dev profile (MockPaymentController is conditional)
                 .requestMatchers(HttpMethod.POST, "/api/payments/mock/*/pay").permitAll()
-                .requestMatchers("/api/admin/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/admin/login", "/api/admin/login/verify-mfa").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").denyAll()   // anything not listed above stays closed
                 .anyRequest().permitAll())
-            .formLogin(f -> f
-                .loginProcessingUrl("/api/admin/login")
-                .successHandler((req, res, auth) -> res.setStatus(HttpStatus.OK.value()))
-                .failureHandler((req, res, ex) -> res.setStatus(HttpStatus.UNAUTHORIZED.value())))
+            // signing in is done by AuthController, in two steps
+            .securityContext(c -> c.securityContextRepository(contexts))
+            .addFilterBefore(new RateLimitFilter(limiter), CsrfFilter.class)
             .logout(l -> l
                 .logoutUrl("/api/admin/logout")
                 .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
@@ -71,6 +78,25 @@ public class SecurityConfig {
                 .contentTypeOptions(Customizer.withDefaults())
                 .frameOptions(fo -> fo.deny()));
         return http.build();
+    }
+
+    @Bean
+    CookieCsrfTokenRepository csrfTokenRepository() {
+        return CookieCsrfTokenRepository.withHttpOnlyFalse();
+    }
+
+    @Bean
+    SecurityContextRepository securityContextRepository() {
+        return new HttpSessionSecurityContextRepository();
+    }
+
+    /** Applied at sign-in: a new session id (against session fixation) and a new CSRF token. */
+    @Bean
+    SessionAuthenticationStrategy sessionAuthenticationStrategy(CookieCsrfTokenRepository csrfTokens) {
+        CsrfAuthenticationStrategy csrf = new CsrfAuthenticationStrategy(csrfTokens);
+        csrf.setRequestHandler(new CsrfTokenRequestAttributeHandler());
+        return new CompositeSessionAuthenticationStrategy(
+                List.of(new ChangeSessionIdAuthenticationStrategy(), csrf));
     }
 
     @Bean

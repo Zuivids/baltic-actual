@@ -38,6 +38,18 @@ cd backend; ..\.tools\apache-maven-3.9.9\bin\mvn spring-boot:run   # or plain `m
 cd frontend; npm start
 ```
 
+### Admin sign-in (MFA)
+
+After the password the admin enters a 6-digit code from an authenticator app. The first sign-in shows a QR
+code to set the app up. Five wrong passwords or codes lock the username for 15 minutes (restarting the
+backend clears the lock). `APP_MFA_ENABLED=false` turns the code step off, for local development only.
+
+Lost the phone? Clear the setup in the database and sign in again to get a new QR code:
+
+```sql
+UPDATE admin_user SET totp_secret = NULL, mfa_enabled = FALSE;
+```
+
 Open http://localhost:3000 (site), http://localhost:3000/shop (shop) and http://localhost:3000/admin (admin).
 
 The Angular app now contains the whole site (home, shop, shooting range) and reuses `css/` and `images/`

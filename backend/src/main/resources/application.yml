@@ -52,4 +52,6 @@ app:
   admin:
     username: ${ADMIN_USERNAME:}
     password: ${ADMIN_PASSWORD:}
+  # Authenticator app code after the password. Only ever turn this off for local development.
+  mfa-enabled: ${APP_MFA_ENABLED:true}
   cors-allowed-origins: ${CORS_ORIGINS:http://localhost:3000}
