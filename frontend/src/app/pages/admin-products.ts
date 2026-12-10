@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { AdminApi, AuthService } from '../core/api';
+import { RouterLink } from '@angular/router';
+import { AdminApi } from '../core/api';
 import { AdminProduct, formatMoney } from '../core/models';
 
 @Component({
@@ -21,7 +21,6 @@ import { AdminProduct, formatMoney } from '../core/models';
           </div>
           <div class="head-actions">
             <a class="btn btn-accent btn-sm" routerLink="/admin/products/new">New product</a>
-            <button class="btn btn-outline btn-sm" type="button" (click)="logout()">Log out</button>
           </div>
         </div>
 
@@ -58,8 +57,6 @@ import { AdminProduct, formatMoney } from '../core/models';
 })
 export class AdminProductsPage {
   private api = inject(AdminApi);
-  private auth = inject(AuthService);
-  private router = inject(Router);
 
   readonly products = signal<AdminProduct[]>([]);
   readonly error = signal('');
@@ -88,10 +85,5 @@ export class AdminProductsPage {
     } catch {
       this.error.set('Delete failed.');
     }
-  }
-
-  async logout() {
-    await this.auth.logout();
-    await this.router.navigateByUrl('/admin/login');
   }
 }

@@ -34,6 +34,12 @@ export class App {
     this.scrolled.set(window.scrollY > 40);
   }
 
+  async logout() {
+    this.closeMenu();
+    await this.auth.logout();
+    await this.router.navigateByUrl('/admin/login');
+  }
+
   toggleMenu() {
     this.menuOpen.update((v) => !v);
   }
